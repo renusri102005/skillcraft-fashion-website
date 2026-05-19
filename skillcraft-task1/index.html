@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>FashionHub | Modern Fashion Website</title>
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#f5f5f5;
+            overflow-x:hidden;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav{
+
+            width:100%;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 60px;
+
+            position:fixed;
+            top:0;
+            left:0;
+
+            z-index:1000;
+
+            transition:0.4s;
+
+            background:transparent;
+
+        }
+
+        /* Scroll Effect */
+
+        nav.active{
+
+            background:white;
+
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+
+            padding:15px 60px;
+
+        }
+
+        .logo{
+
+            font-size:35px;
+            font-weight:700;
+
+            color:#ff3f6c;
+
+            letter-spacing:1px;
+
+        }
+
+        nav ul{
+
+            display:flex;
+            gap:30px;
+
+            list-style:none;
+
+        }
+
+        nav ul li a{
+
+            text-decoration:none;
+
+            color:white;
+
+            font-size:18px;
+            font-weight:500;
+
+            transition:0.3s;
+
+            position:relative;
+
+        }
+
+        nav.active ul li a{
+
+            color:#333;
+
+        }
+
+        /* Hover Animation */
+
+        nav ul li a::after{
+
+            content:"";
+
+            position:absolute;
+
+            left:0;
+            bottom:-6px;
+
+            width:0%;
+            height:3px;
+
+            background:#ff3f6c;
+
+            transition:0.4s;
+
+        }
+
+        nav ul li a:hover::after{
+
+            width:100%;
+
+        }
+
+        nav ul li a:hover{
+
+            color:#ff3f6c;
+
+        }
+
+        /* ================= HERO ================= */
+
+        #home{
+
+            height:100vh;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.5),
+            rgba(0,0,0,0.5)),
+
+            url('https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1400&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+
+            text-align:center;
+
+            color:white;
+
+        }
+
+        #home h1{
+
+            font-size:80px;
+
+            margin-bottom:20px;
+
+            animation:fadeUp 1s ease;
+
+        }
+
+        #home p{
+
+            font-size:24px;
+
+            margin-bottom:30px;
+
+            animation:fadeUp 1.5s ease;
+
+        }
+
+        .hero-btn{
+
+            padding:15px 40px;
+
+            border:none;
+
+            background:#ff3f6c;
+
+            color:white;
+
+            border-radius:40px;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+            transition:0.4s;
+
+            animation:fadeUp 2s ease;
+
+        }
+
+        .hero-btn:hover{
+
+            background:white;
+
+            color:#ff3f6c;
+
+            transform:translateY(-5px);
+
+        }
+
+        /* ================= SECTION ================= */
+
+        section{
+
+            padding:100px 60px;
+
+        }
+
+        .section-title{
+
+            text-align:center;
+
+            font-size:50px;
+
+            margin-bottom:50px;
+
+            color:#333;
+
+            position:relative;
+
+        }
+
+        .section-title::after{
+
+            content:"";
+
+            width:100px;
+            height:4px;
+
+            background:#ff3f6c;
+
+            position:absolute;
+
+            left:50%;
+            transform:translateX(-50%);
+
+            bottom:-10px;
+
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(280px,1fr));
+
+            gap:30px;
+
+        }
+
+        .card{
+
+            background:white;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+            transition:0.5s;
+
+            position:relative;
+
+        }
+
+        .card:hover{
+
+            transform:
+            translateY(-15px)
+            scale(1.03);
+
+            box-shadow:0 15px 30px rgba(0,0,0,0.2);
+
+        }
+
+        .card img{
+
+            width:100%;
+            height:350px;
+
+            object-fit:cover;
+
+            transition:0.5s;
+
+        }
+
+        .card:hover img{
+
+            transform:scale(1.08);
+
+        }
+
+        .card-content{
+
+            padding:20px;
+
+            text-align:center;
+
+        }
+
+        .card-content h3{
+
+            font-size:24px;
+
+            margin-bottom:10px;
+
+        }
+
+        .price{
+
+            color:#ff3f6c;
+
+            font-size:24px;
+
+            font-weight:600;
+
+            margin:15px 0;
+
+        }
+
+        .card button{
+
+            width:100%;
+
+            padding:12px;
+
+            border:none;
+
+            background:#ff3f6c;
+
+            color:white;
+
+            border-radius:10px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+        }
+
+        .card button:hover{
+
+            background:#222;
+
+        }
+
+        /* ================= COLLECTION SECTION ================= */
+
+        .collection-box{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(300px,1fr));
+
+            gap:30px;
+
+        }
+
+        .collection-card{
+
+            height:300px;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            position:relative;
+
+            cursor:pointer;
+
+        }
+
+        .collection-card img{
+
+            width:100%;
+            height:100%;
+
+            object-fit:cover;
+
+            transition:0.5s;
+
+        }
+
+        .collection-card:hover img{
+
+            transform:scale(1.1);
+
+        }
+
+        .overlay{
+
+            position:absolute;
+
+            width:100%;
+            height:100%;
+
+            top:0;
+            left:0;
+
+            background:rgba(0,0,0,0.4);
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            color:white;
+
+            font-size:32px;
+            font-weight:600;
+
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-box{
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            max-width:700px;
+
+            margin:auto;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+        }
+
+        .contact-box input,
+        .contact-box textarea{
+
+            width:100%;
+
+            padding:15px;
+
+            margin:15px 0;
+
+            border:1px solid #ccc;
+
+            border-radius:10px;
+
+            font-size:16px;
+
+        }
+
+        .contact-box button{
+
+            padding:15px 35px;
+
+            border:none;
+
+            background:#ff3f6c;
+
+            color:white;
+
+            border-radius:10px;
+
+            cursor:pointer;
+
+            font-size:18px;
+
+        }
+
+        .contact-box button:hover{
+
+            background:#222;
+
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+
+            background:#111;
+
+            color:white;
+
+            text-align:center;
+
+            padding:30px;
+
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes fadeUp{
+
+            from{
+
+                opacity:0;
+                transform:translateY(60px);
+
+            }
+
+            to{
+
+                opacity:1;
+                transform:translateY(0);
+
+            }
+
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px){
+
+            nav{
+
+                flex-direction:column;
+
+                padding:15px 20px;
+
+            }
+
+            nav ul{
+
+                margin-top:10px;
+
+                gap:15px;
+
+            }
+
+            #home h1{
+
+                font-size:45px;
+
+            }
+
+            #home p{
+
+                font-size:18px;
+
+            }
+
+            section{
+
+                padding:80px 20px;
+
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav id="navbar">
+
+        <div class="logo">
+            FashionHub
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="#home">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="#women">
+                    Women
+                </a>
+            </li>
+
+            <li>
+                <a href="#men">
+                    Men
+                </a>
+            </li>
+
+            <li>
+                <a href="#collection">
+                    Collection
+                </a>
+            </li>
+
+            <li>
+                <a href="#contact">
+                    Contact
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ================= HOME ================= -->
+
+    <section id="home">
+
+        <h1>
+            Fashion Collection 2026
+        </h1>
+
+        <p>
+            Interactive Fashion Website With Modern Animations
+        </p>
+
+        <button class="hero-btn">
+            Explore Now
+        </button>
+
+    </section>
+
+    <!-- ================= WOMEN ================= -->
+
+    <section id="women">
+
+        <h1 class="section-title">
+            Women Collection
+        </h1>
+
+        <div class="products">
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Elegant Dress</h3>
+
+                    <div class="price">
+                        ₹2499
+                    </div>
+
+                    <button>
+                        Add To Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Fashion Top</h3>
+
+                    <div class="price">
+                        ₹1899
+                    </div>
+
+                    <button>
+                        Add To Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MEN ================= -->
+
+    <section id="men">
+
+        <h1 class="section-title">
+            Men Collection
+        </h1>
+
+        <div class="products">
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Leather Jacket</h3>
+
+                    <div class="price">
+                        ₹3999
+                    </div>
+
+                    <button>
+                        Add To Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Classic T-Shirt</h3>
+
+                    <div class="price">
+                        ₹1299
+                    </div>
+
+                    <button>
+                        Add To Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= COLLECTION ================= -->
+
+    <section id="collection">
+
+        <h1 class="section-title">
+            Trending Collections
+        </h1>
+
+        <div class="collection-box">
+
+            <div class="collection-card">
+
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="overlay">
+                    Summer Wear
+                </div>
+
+            </div>
+
+            <div class="collection-card">
+
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="overlay">
+                    Casual Style
+                </div>
+
+            </div>
+
+            <div class="collection-card">
+
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1000&auto=format&fit=crop">
+
+                <div class="overlay">
+                    Premium Fashion
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+        <h1 class="section-title">
+            Contact Us
+        </h1>
+
+        <div class="contact-box">
+
+            <input type="text"
+            placeholder="Enter Your Name">
+
+            <input type="email"
+            placeholder="Enter Your Email">
+
+            <textarea rows="6"
+            placeholder="Enter Your Message"></textarea>
+
+            <button>
+                Send Message
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 FashionHub | Interactive Fashion Website
+        </p>
+
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // Navbar Scroll Effect
+
+        window.addEventListener("scroll", function(){
+
+            let navbar =
+            document.getElementById("navbar");
+
+            navbar.classList.toggle(
+                "active",
+                window.scrollY > 50
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>
